@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Lotus 365 Login</title>
+	<link rel="stylesheet" type="text/css" href="project.css">
+</head>
+
+<body>
+	<div class="page-shell">
+		<div class="hero-panel">
+			<div class="brand-badge">
+				<span class="brand-icon">L</span>
+				<div class="brand-copy">
+					<span class="brand-subtitle">LOTUS</span>
+					<span class="brand-title">365</span>
+				</div>
+			</div>
+			<div class="hero-copy">
+				<h1>Secure access to your Lotus 365 dashboard</h1>
+				<p>Log in to manage payments, view reports, and stay connected with real-time business updates.</p>
+			</div>
+		</div>
+
+		<div class="card">
+			<div class="card-head">
+				<p class="eyebrow">Welcome back</p>
+				<h2>Sign in</h2>
+				<p class="card-subtitle">Enter your credentials to continue.</p>
+			</div>
+			<form id="loginForm">
+				<div class="input-box">
+					<label for="username">Username</label>
+					<input id="username" type="text" placeholder="Enter username" required>
+				</div>
+				<div class="input-box">
+					<label for="password">Password</label>
+					<input id="password" type="password" placeholder="Enter password" required>
+				</div>
+				<button type="submit">Sign In</button>
+			</form>
+			<p id="loginError" class="login-error"></p>
+			<div class="register-link-row">
+				<span>New to Lotus 365?</span>
+				<a class="register-link" href="register.html">Create account</a>
+			</div>
+			<div class="footer">Authorized access only</div>
+		</div>
+	</div>
+
+	<script>
+		const form = document.getElementById('loginForm');
+		const errorBox = document.getElementById('loginError');
+
+		const params = new URLSearchParams(window.location.search);
+		if (params.get('registered') === 'true') {
+			errorBox.textContent = 'Account created successfully. You can now log in.';
+			errorBox.style.display = 'block';
+			errorBox.style.color = '#7df4ff';
+			errorBox.style.textShadow = '0 0 12px rgba(125, 244, 255, 0.35)';
+		}
+
+		form.addEventListener('submit', function (e) {
+			e.preventDefault();
+			const username = document.getElementById('username').value.trim();
+			const password = document.getElementById('password').value;
+			const storedUsers = JSON.parse(localStorage.getItem('terminalUsers') || '[]');
+
+			const match = storedUsers.find((user) => user.username === username && user.password === password);
+
+			if (match || (username === 'admin' && password === '1234')) {
+				window.location.href = 'dashboard.html';
+			} else {
+				errorBox.textContent = 'Invalid username or password';
+				errorBox.style.display = 'block';
+				errorBox.style.color = '#ff7a8a';
+				errorBox.style.textShadow = '0 0 12px rgba(255, 122, 138, 0.35)';
+			}
+		});
+	</script>
+</body>
+
+</html>

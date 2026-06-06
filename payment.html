@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lotus365 Payments</title>
+    <link rel="stylesheet" type="text/css" href="project.css">
+    <style>
+        body {
+            margin: 0;
+        }
+
+        main {
+            max-width: 980px;
+            margin: 32px auto 48px;
+            padding: 0 20px;
+        }
+
+        .topbar {
+            max-width: 980px;
+            margin: 24px auto 0;
+        }
+
+        .topbar nav {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .topbar h1,
+        .topbar p {
+            margin: 0;
+        }
+
+        .finance-stack {
+            display: grid;
+            gap: 22px;
+        }
+
+        #paymentMethods {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        #paymentSummary,
+        #qrNote {
+            margin-top: 12px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.7;
+        }
+
+        .qr-shell {
+            margin-top: 16px;
+        }
+
+        .qr-header h4 {
+            margin: 0;
+            font-size: 1.05rem;
+        }
+
+        .qr-header span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 10px;
+            border-radius: 999px;
+            color: #eef3ff;
+            background: rgba(79, 200, 255, 0.12);
+            border: 1px solid rgba(79, 200, 255, 0.18);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+        }
+
+        .mini-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        .mini-card h4 {
+            margin: 0 0 8px;
+        }
+
+        .bank-form-grid {
+            margin-top: 14px;
+        }
+
+        .bank-actions {
+            margin-top: 14px;
+        }
+
+        .bank-entry {
+            margin-top: 12px;
+        }
+
+        .bank-entry .bank-meta-tag {
+            white-space: nowrap;
+        }
+
+        .bank-meta {
+            margin-top: 4px;
+        }
+
+        @media (max-width: 720px) {
+
+            .mini-grid,
+            .bank-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                padding: 18px 20px;
+            }
+
+            main {
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="brand-block">
+            <div class="brand-mark">L</div>
+            <div>
+                <h1>Lotus365.in</h1>
+                <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-top: 4px;">Payments</p>
+            </div>
+        </div>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="payment.html" class="active">Payments</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="panel">
+            <div class="section-header">
+                <div>
+                    <span class="eyebrow">Finance</span>
+                    <h3>Wallet & live tracker</h3>
+                </div>
+                <p class="footer-note">Instant update</p>
+            </div>
+
+            <div class="finance-stack">
+                <div>
+                    <div class="section-header" style="margin: 0;">
+                        <div>
+                            <span class="eyebrow">Payment methods</span>
+                            <h3>Choose how you receive funds</h3>
+                        </div>
+                        <p>Tap a method to switch your deposit flow</p>
+                    </div>
+
+                    <div id="paymentMethods">
+                        <button class="payment-chip active" type="button" data-method="UPI">📱 UPI</button>
+                        <button class="payment-chip" type="button" data-method="Cards">💳 Cards</button>
+                        <button class="payment-chip" type="button" data-method="Wallets">👜 Wallets</button>
+                        <button class="payment-chip" type="button" data-method="Bank">🏦 Bank</button>
+                        <button class="payment-chip" type="button" data-method="Crypto">₿ Crypto</button>
+                    </div>
+
+                    <div id="paymentSummary">Lotus365.in deposit active • Instant wallet sync with live match funding.
+                    </div>
+                </div>
+
+                <div class="qr-shell" id="qrPanel">
+                    <div class="qr-header">
+                        <div>
+                            <span class="eyebrow">QR payment</span>
+                            <h4>Scan to pay</h4>
+                        </div>
+                        <span id="qrBadge">UPI</span>
+                    </div>
+
+                    <div class="bank-field" style="margin-top: 18px;">
+                        <label class="qr-field-label" for="upiIdInput">UPI ID</label>
+                        <input class="qr-input" id="upiIdInput" type="text" value="" placeholder="lotus365@bank"
+                            aria-label="UPI ID">
+                    </div>
+
+                    <div class="qr-code" aria-label="Payment QR code" style="margin-top: 18px;">
+                        <img id="qrImage"
+                            src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=upi%3A%2F%2Fpay%3Fpa%3D7727066816%40ptyes%26pn%3DLotus365.in%26cu%3DINR"
+                            alt="Lotus365.in payment QR">
+                    </div>
+
+                    <p id="qrNote">Lotus365.in QR ready • Your secured payment code is active for instant deposit.</p>
+                </div>
+
+                <div class="mini-grid">
+                    <div class="mini-card panel">
+                        <h4>Deposit</h4>
+                        <p>Add funds instantly with UPI, cards, or crypto. Fast top-ups for active markets.</p>
+                    </div>
+                    <div class="mini-card panel">
+                        <h4>Withdraw</h4>
+                        <p>Secure cashouts with quick verification and instant wallet processing to your chosen method.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="section-header" style="margin: 0;">
+                    <div>
+                        <span class="eyebrow">Bank setup</span>
+                        <h3>Add payout account</h3>
+                    </div>
+                    <p>Save bank details for deposits and withdrawals</p>
+                </div>
+
+                <form class="bank-form-grid" id="bankForm">
+                    <div class="bank-field">
+                        <label for="accountHolder">Account holder</label>
+                        <input type="text" id="accountHolder" name="accountHolder" placeholder="Lotus365" required>
+                    </div>
+                    <div class="bank-field">
+                        <label for="bankName">Bank name</label>
+                        <input type="text" id="bankName" name="bankName" placeholder="HDFC Bank" required>
+                    </div>
+                    <div class="bank-field">
+                        <label for="accountNumber">Account number</label>
+                        <input type="text" id="accountNumber" name="accountNumber" placeholder="1234567890" required>
+                    </div>
+                    <div class="bank-field">
+                        <label for="ifscCode">IFSC / Swift</label>
+                        <input type="text" id="ifscCode" name="ifscCode" placeholder="HDFC0001234" required>
+                    </div>
+                    <div class="bank-field">
+                        <label for="branchName">Branch</label>
+                        <input type="text" id="branchName" name="branchName" placeholder="MG Road" required>
+                    </div>
+                    <div class="bank-field">
+                        <label for="depositLimit">Deposit limit</label>
+                        <input type="text" id="depositLimit" name="depositLimit" placeholder="₹1,00,000" required>
+                    </div>
+                </form>
+
+                <div class="bank-actions">
+                    <button class="btn btn-primary" type="submit" form="bankForm">Save bank</button>
+                    <button class="btn" type="button" id="fillSampleBtn">Use sample</button>
+                </div>
+
+                <div class="bank-entry panel">
+                    <div>
+                        <strong class="bank-name">State Bank of India</strong>
+                        <span class="bank-meta">A/C • 5678901234 • IFSC SBIN0002334</span>
+                    </div>
+                    <span class="bank-meta-tag">Linked</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="bankList" style="margin-top:12px">
+        <div class="bank-entry panel">
+            <div>
+                <strong class="bank-name">State Bank of India</strong>
+                <span class="bank-meta">A/C • 5678901234 • IFSC SBIN0002334</span>
+            </div>
+            <span class="bank-meta-tag">Linked</span>
+        </div>
+    </div>
+    </div>
+    </section>
+    </main>
+
+    <script>
+        // Payment-related JS (extracted from dashboard)
+        const paymentSummary = document.getElementById('paymentSummary');
+        const qrBadge = document.getElementById('qrBadge');
+        const qrNote = document.getElementById('qrNote');
+        const upiIdInput = document.getElementById('upiIdInput');
+        const qrImage = document.getElementById('qrImage');
+        const paymentMethodDetails = {
+            UPI: {
+                summary: 'Lotus365.in deposit active • Secure wallet sync with live match funding.',
+                note: 'Scan the Lotus365.in QR code to complete the payment securely.'
+            },
+            Cards: { summary: 'Cards payment active • Secure card routing with instant authorization.', note: 'Open your card or wallet app and scan the QR to complete the card payment securely.' },
+            Wallets: { summary: 'Wallets payment active • Fast balance sync for live bets and instant top-ups.', note: 'Use your wallet app to scan the QR and transfer funds without waiting in the queue.' },
+            Bank: { summary: 'Bank payment active • Verified bank routing with low-latency transfer approvals.', note: 'Use your bank app or transfer screen to scan the QR and approve the bank payment.' },
+            Crypto: { summary: 'Crypto payment active • Network-ready crypto routing with live confirmations.', note: 'Scan the crypto QR in your wallet app to send funds securely and confirm the transfer.' }
+        };
+
+        function syncUpiDetails() {
+            const currentUpi = upiIdInput.value.trim() || '';
+            if (qrImage) {
+                const encodedData = encodeURIComponent(`upi://pay?pa=${currentUpi}&pn=Lotus365.in&cu=INR`);
+                qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodedData}`;
+                qrImage.alt = 'Lotus365.in payment QR';
+            }
+            qrNote.textContent = 'Lotus365.in QR ready • Secure payment code active.';
+        }
+
+        function applyPaymentMethod(method) {
+            const details = paymentMethodDetails[method] || paymentMethodDetails.UPI;
+            paymentSummary.textContent = details.summary;
+            qrBadge.textContent = method === 'UPI' ? 'Lotus365.in' : method;
+
+            if (method === 'UPI') {
+                syncUpiDetails();
+            } else {
+                qrNote.textContent = `${method} QR ready • Secure payment flow active.`;
+            }
+        }
+
+        document.querySelectorAll('#paymentMethods .payment-chip').forEach((chip) => {
+            chip.addEventListener('click', () => {
+                document.querySelectorAll('#paymentMethods .payment-chip').forEach((entry) => entry.classList.remove('active'));
+                chip.classList.add('active');
+                applyPaymentMethod(chip.dataset.method);
+            });
+        });
+
+        upiIdInput.addEventListener('input', () => { syncUpiDetails(); if (qrBadge.textContent === 'Lotus365.in') paymentSummary.textContent = 'Lotus365.in deposit active • Secure wallet sync with live match funding.'; });
+
+        const bankForm = document.getElementById('bankForm');
+        const bankList = document.getElementById('bankList');
+        const fillSampleBtn = document.getElementById('fillSampleBtn');
+
+        function addBankEntry(accountHolder, bankName, accountNumber, ifscCode, branchName, depositLimit) {
+            const newEntry = document.createElement('div');
+            newEntry.className = 'bank-entry panel';
+            newEntry.innerHTML = `
+                <div>
+                    <strong class="bank-name">${bankName}</strong>
+                    <span class="bank-meta">${accountHolder} • A/C ${accountNumber} • ${ifscCode} • ${branchName}</span>
+                </div>
+                <span class="bank-meta-tag">${depositLimit} limit</span>
+            `;
+
+            bankList.prepend(newEntry);
+        }
+
+        bankForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const accountHolder = document.getElementById('accountHolder').value.trim();
+            const bankName = document.getElementById('bankName').value.trim();
+            const accountNumber = document.getElementById('accountNumber').value.trim();
+            const ifscCode = document.getElementById('ifscCode').value.trim();
+            const branchName = document.getElementById('branchName').value.trim();
+            const depositLimit = document.getElementById('depositLimit').value.trim();
+
+            addBankEntry(accountHolder, bankName, accountNumber, ifscCode, branchName, depositLimit);
+            bankForm.reset();
+        });
+
+        fillSampleBtn.addEventListener('click', () => {
+            document.getElementById('accountHolder').value = 'Lotus365';
+            document.getElementById('bankName').value = 'Bank of India';
+            document.getElementById('accountNumber').value = '9988776655';
+            document.getElementById('ifscCode').value = 'BOIN0008877';
+            document.getElementById('branchName').value = 'Central Mall';
+            document.getElementById('depositLimit').value = '₹2,00,000';
+        });
+
+        applyPaymentMethod('UPI');
+    </script>
+</body>
+
+</html>

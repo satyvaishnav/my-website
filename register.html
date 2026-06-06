@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lotus 365 Register</title>
+    <link rel="stylesheet" type="text/css" href="project.css">
+    <style>
+        .qr-section {
+            margin-top: 24px;
+            padding: 24px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .qr-section h3 {
+            margin: 0.6rem 0 0.4rem;
+            color: #f8fbff;
+        }
+
+        .qr-code-box {
+            display: flex;
+            justify-content: center;
+            margin: 18px 0;
+        }
+
+        .qr-code-box img {
+            width: 220px;
+            max-width: 100%;
+            border-radius: 18px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.24);
+        }
+
+        .qr-meta {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.72);
+            text-align: center;
+            margin-bottom: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-shell">
+        <div class="hero-panel">
+            <div class="brand-badge">
+                <span class="brand-icon">L</span>
+                <div class="brand-copy">
+                    <span class="brand-subtitle">LOTUS</span>
+                    <span class="brand-title">365</span>
+                </div>
+            </div>
+            <div class="hero-copy">
+                <h1>Create your Lotus 365 account</h1>
+                <p>Register once and gain secure access to payments, analytics, and account management tools.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-head">
+                <p class="eyebrow">Create account</p>
+                <h2>Get started</h2>
+                <p class="card-subtitle">Set up a secure login for your Lotus 365 workspace.</p>
+            </div>
+            <form id="registerForm">
+                <div class="input-box">
+                    <label for="regUsername">Username</label>
+                    <input id="regUsername" type="text" placeholder="Choose username" required>
+                </div>
+                <div class="input-box">
+                    <label for="regPassword">Password</label>
+                    <input id="regPassword" type="password" placeholder="Create password" required>
+                </div>
+                <div class="input-box">
+                    <label for="regConfirmPassword">Confirm password</label>
+                    <input id="regConfirmPassword" type="password" placeholder="Confirm password" required>
+                </div>
+                <button type="submit">Register</button>
+            </form>
+
+            <div class="qr-section">
+                <div>
+                    <p class="eyebrow">Lotus365 QR</p>
+                    <h3>Scan with your UPI app</h3>
+                </div>
+                <p class="qr-meta">Enter your UPI ID below and scan the QR code to connect your payment identity.</p>
+                <div class="qr-code-box">
+                    <img id="registerQrImage"
+                        src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=upi%3A%2F%2Fpay%3Fpa%3Dlotus365%40bank%26pn%3DLotus365.in%26cu%3DINR"
+                        alt="Lotus365.in UPI QR">
+                </div>
+                <div class="input-box">
+                    <label for="upiRegisterId">UPI ID</label>
+                    <input id="upiRegisterId" type="text" placeholder="lotus365@bank" value="lotus365@bank">
+                </div>
+            </div>
+
+            <p id="registerError" class="login-error"></p>
+            <div class="register-link-row">
+                <span>Already have an account?</span>
+                <a class="register-link" href="project.html">Sign in</a>
+            </div>
+            <div class="footer">Authorized access only</div>
+        </div>
+    </div>
+
+    <script>
+        const registerForm = document.getElementById('registerForm');
+        const registerError = document.getElementById('registerError');
+        const registerQrImage = document.getElementById('registerQrImage');
+        const upiRegisterId = document.getElementById('upiRegisterId');
+
+        function updateRegisterQr() {
+            const currentUpi = upiRegisterId.value.trim() || 'lotus365@bank';
+            const encodedData = encodeURIComponent(`upi://pay?pa=${currentUpi}&pn=Lotus365.in&cu=INR`);
+            registerQrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodedData}`;
+        }
+
+        upiRegisterId.addEventListener('input', updateRegisterQr);
+        updateRegisterQr();
+
+        registerForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const username = document.getElementById('regUsername').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+
+            if (username === '' || password === '' || confirmPassword === '') {
+                registerError.textContent = 'All fields are required';
+                registerError.style.display = 'block';
+                registerError.style.color = '#ff7a8a';
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                registerError.textContent = 'Passwords do not match';
+                registerError.style.display = 'block';
+                registerError.style.color = '#ff7a8a';
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem('terminalUsers') || '[]');
+            if (users.some((user) => user.username === username)) {
+                registerError.textContent = 'Username already exists';
+                registerError.style.display = 'block';
+                registerError.style.color = '#ff7a8a';
+                return;
+            }
+
+            users.push({ username, password });
+            localStorage.setItem('terminalUsers', JSON.stringify(users));
+
+            registerError.textContent = 'Account created successfully. Redirecting to login...';
+            registerError.style.display = 'block';
+            registerError.style.color = '#7df4ff';
+
+            setTimeout(() => {
+                window.location.href = 'project.html?registered=true';
+            }, 1200);
+        });
+    </script>
+</body>
+
+</html>

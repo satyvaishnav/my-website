@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lotus365 Match Detail</title>
+    <style>
+        :root {
+            --bg: #030712;
+            --bg-soft: #070b17;
+            --panel: rgba(8, 10, 18, 0.88);
+            --panel-soft: rgba(9, 11, 20, 0.72);
+            --border: rgba(255, 255, 255, 0.08);
+            --text: #fff;
+            --muted: #9ca3af;
+            --accent: #ffd54a;
+            --accent-strong: #ffb703;
+            --accent-soft: rgba(255, 211, 77, 0.14);
+            --success: #5ef2bb;
+            --shadow: 0 24px 80px rgba(0, 0, 0, 0.38);
+            --radius: 26px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Inter, system-ui, sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at top, rgba(255, 183, 3, 0.12), transparent 24%),
+                radial-gradient(circle at bottom, rgba(45, 226, 166, 0.16), transparent 20%),
+                linear-gradient(180deg, #02040a, #010409 36%, #02060f 100%);
+        }
+
+        .page-shell {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            backdrop-filter: blur(8px);
+            background: rgba(4, 6, 12, 0.72);
+            box-shadow: var(--shadow);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-mark {
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            font-size: 11px;
+            font-weight: 800;
+            color: #120d01;
+            background: linear-gradient(180deg, #ffe17a, #ffb703);
+        }
+
+        .brand h1 {
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        .brand p {
+            margin: 2px 0 0;
+            font-size: 9px;
+            letter-spacing: 0.18em;
+            color: var(--muted);
+            text-transform: uppercase;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn {
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text);
+            padding: 10px 12px;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.2s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(180deg, #ffe17a, #ffb703);
+            color: #120d01;
+            border-color: transparent;
+            box-shadow: 0 12px 30px rgba(255, 183, 3, 0.24);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .detail-hero {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 14px;
+        }
+
+        .panel {
+            width: 100%;
+            box-sizing: border-box;
+            border-radius: var(--radius);
+            padding: 16px;
+            border: 1px solid var(--border);
+            background: linear-gradient(180deg, rgba(9, 11, 20, 0.88), rgba(6, 8, 16, 0.82));
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(6px);
+        }
+
+        .hero-copy .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 211, 77, 0.22);
+            background: rgba(255, 211, 77, 0.12);
+            color: #ffe8aa;
+            font-size: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            padding: 5px 7px;
+            margin-bottom: 10px;
+        }
+
+        .hero-copy h2 {
+            margin: 0;
+            font-size: 2rem;
+            line-height: 1.05;
+        }
+
+        .scoreboard {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 14px;
+            margin: 18px 0 14px;
+            padding: 16px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .team-block {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            align-items: flex-start;
+        }
+
+        .team-block.team-away {
+            align-items: flex-end;
+        }
+
+        .team-block strong {
+            font-size: 1rem;
+            letter-spacing: 0.02em;
+        }
+
+        .team-block span {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #ffe17a;
+        }
+
+        .match-status-line {
+            color: #c2d3ff;
+            font-size: 0.95rem;
+            text-align: center;
+            max-width: 260px;
+            line-height: 1.4;
+        }
+
+        .match-meta {
+            margin: 10px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .meta-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .meta-chip {
+            border-radius: 999px;
+            padding: 5px 8px;
+            font-size: 8px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.06);
+            color: #f4f4f5;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .stat-box {
+            border-radius: 18px;
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-bottom: 6px;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .stat-sub {
+            color: #9ff5d9;
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 14px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .section-header h3 {
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .section-header p {
+            margin: 4px 0 0;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .odds-list {
+            display: grid;
+            gap: 8px;
+        }
+
+        .odds-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 13px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .odds-name {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .odds-name strong {
+            font-size: 12px;
+        }
+
+        .odds-name span {
+            color: var(--muted);
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+        }
+
+        .odds-price {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .price-tag {
+            padding: 4px 6px;
+            border-radius: 999px;
+            font-size: 8px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            border: 1px solid rgba(255, 211, 77, 0.2);
+            background: rgba(255, 211, 77, 0.12);
+            color: #ffe9ac;
+        }
+
+        .stake-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .stake-pill {
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text);
+            padding: 8px 10px;
+            font-size: 10px;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .stake-pill.active {
+            border-color: rgba(255, 211, 77, 0.5);
+            background: rgba(255, 211, 77, 0.18);
+            color: #ffe8aa;
+        }
+
+        .detail-summary {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 11px;
+        }
+
+        .summary-item span:first-child {
+            color: var(--muted);
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .timeline-row {
+            display: grid;
+            grid-template-columns: 72px 1fr auto;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .timeline-time {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #ffe8aa;
+        }
+
+        .timeline-text {
+            font-size: 11px;
+            color: #fff;
+        }
+
+        .timeline-flag {
+            font-size: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #9ff5d9;
+            border: 1px solid rgba(45, 226, 166, 0.22);
+            background: rgba(45, 226, 166, 0.12);
+            border-radius: 999px;
+            padding: 4px 6px;
+        }
+
+        .betting-box {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .betting-box .payout {
+            padding: 12px 13px;
+            border-radius: 14px;
+            border: 1px solid rgba(45, 226, 166, 0.24);
+            background: rgba(45, 226, 166, 0.1);
+            color: #b9ffe8;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .betting-box .payout strong {
+            display: block;
+            font-size: 1.3rem;
+            margin-top: 3px;
+        }
+
+        .saved-bets-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .saved-bets-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .saved-bet-entry {
+            display: grid;
+            grid-template-columns: 1.3fr auto auto;
+            gap: 10px;
+            align-items: center;
+            border-radius: 14px;
+            padding: 12px 13px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .saved-bet-entry strong {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 12px;
+        }
+
+        .saved-bet-entry span {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .saved-bet-meta {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 4px;
+        }
+
+        .saved-bet-meta .pill {
+            border-radius: 999px;
+            padding: 4px 6px;
+            font-size: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            border: 1px solid rgba(255, 211, 77, 0.2);
+            background: rgba(255, 211, 77, 0.12);
+            color: #ffe9ac;
+        }
+
+        .saved-bet-empty {
+            padding: 12px 13px;
+            border-radius: 12px;
+            border: 1px dashed rgba(255, 255, 255, 0.12);
+            color: var(--muted);
+            font-size: 11px;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        @media (max-width:900px) {
+
+            .detail-hero,
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-shell">
+        <div class="topbar">
+            <div class="brand">
+                <div class="brand-mark">L</div>
+                <div>
+                    <h1>Lotus365</h1>
+                    <p>Match Detail Center</p>
+                </div>
+            </div>
+            <div class="top-actions">
+                <a class="btn" href="dashboard.html">← Back to sportsbook</a>
+                <button class="btn btn-primary" id="placeBetPageBtn">Place bet</button>
+            </div>
+        </div>
+
+        <section class="detail-hero">
+            <article class="panel hero-copy" id="heroPanel">
+                <div class="eyebrow" id="matchStateBadge">Live Now</div>
+                <h2 id="matchTitle">Delhi Capitals vs Mumbai</h2>
+                <div class="scoreboard">
+                    <div class="team-block">
+                        <div class="team-brand" id="teamALogo">DC</div>
+                        <div class="team-info">
+                            <strong id="teamAName">Delhi Capitals</strong>
+                            <span id="teamAScore">132</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="match-status-line" id="matchStatusLine">15.2 overs • 6 wickets • Powerplay active
+                        </div>
+                        <div class="trend-pill"><strong id="trendLabel">Momentum</strong><span
+                                id="trendValue">+3.8%</span></div>
+                    </div>
+                    <div class="team-block team-away">
+                        <div class="team-info" style="text-align:right;">
+                            <strong id="teamBName">Mumbai</strong>
+                            <span id="teamBScore">139/4</span>
+                        </div>
+                        <div class="team-brand" id="teamBLogo">MI</div>
+                    </div>
+                </div>
+                <p class="match-meta" id="matchMeta">Over/Under • live momentum • instant market refresh</p>
+                <div class="meta-row" id="matchTags"></div>
+
+                <div class="progress-panel">
+                    <div class="progress-row">
+                        <span>Win probability</span>
+                        <strong id="probabilityLabel">Delhi 43% / Mumbai 57%</strong>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="probabilityFill" style="width:43%"></div>
+                    </div>
+                    <div class="analysis-grid">
+                        <div class="analysis-chip"><strong id="controlValue">67%</strong><span>Field control</span>
+                        </div>
+                        <div class="analysis-chip"><strong id="shotValue">21</strong><span>Big chances</span></div>
+                        <div class="analysis-chip"><strong id="volatilityValue">High</strong><span>Odds swing</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="panel hero-stats" id="statsPanel"></article>
+        </section>
+
+        <section class="detail-grid">
+            <article class="panel">
+                <div class="section-header">
+                    <div>
+                        <div class="eyebrow">Markets</div>
+                        <h3>Winning lines</h3>
+                        <p>Detailed odds with instant response pacing.</p>
+                    </div>
+                </div>
+                <div class="odds-list" id="oddsList"></div>
+            </article>
+
+            <article class="panel betting-box">
+                <div class="section-header">
+                    <div>
+                        <div class="eyebrow">Bet Slip</div>
+                        <h3>Live stake setup</h3>
+                        <p>Quick stake control for this matchup.</p>
+                    </div>
+                </div>
+
+                <div class="stake-row" id="stakeRow"></div>
+
+                <div class="payout" id="payoutBox">
+                    <div>
+                        <div style="font-size:9px; text-transform:uppercase; letter-spacing:0.12em;">Potential return
+                        </div>
+                        <strong id="payoutValue">$186.00</strong>
+                    </div>
+                    <span class="meta-chip" id="selectedOddTag">Home • 1.86</span>
+                </div>
+
+                <div class="summary-item">
+                    <span>Wallet balance</span>
+                    <strong>$24,500</strong>
+                </div>
+                <div class="summary-item">
+                    <span>Payment route</span>
+                    <strong>UPI • Instant</strong>
+                </div>
+            </article>
+        </section>
+
+        <section class="detail-grid">
+            <article class="panel">
+                <div class="section-header">
+                    <div>
+                        <div class="eyebrow">Match pulse</div>
+                        <h3>Performance snapshot</h3>
+                        <p>Live signals and game momentum.</p>
+                    </div>
+                </div>
+                <div class="detail-summary" id="summaryList"></div>
+            </article>
+
+            <article class="panel">
+                <div class="section-header">
+                    <div>
+                        <div class="eyebrow">Live log</div>
+                        <h3>Action tracker</h3>
+                        <p>Recent match events with timestamped pace.</p>
+                    </div>
+                </div>
+                <div class="timeline" id="timelineList"></div>
+            </article>
+        </section>
+
+        <section class="detail-grid">
+            <article class="panel advanced">
+                <div class="section-header">
+                    <div>
+                        <div class="eyebrow">Market flow</div>
+                        <h3>Live odds momentum</h3>
+                        <p>Visual match flow based on current chart pulses and momentum swings.</p>
+                    </div>
+                </div>
+                <div class="live-chart" id="liveChart"></div>
+                <div class="chart-labels"><span>Early</span><span>Now</span></div>
+            </article>
+
+            <article class="panel advanced">
+                <div class="section-header">
+                    <div>
+                        <div class="eyebrow">Advanced signals</div>
+                        <h3>Key matchup indicators</h3>
+                        <p>Track pressure, volume, and cashflow sentiment in real time.</p>
+                    </div>
+                </div>
+                <div class="analysis-grid">
+                    <div class="analysis-chip"><strong id="sparkValue">78%</strong><span>Pressure index</span></div>
+                    <div class="analysis-chip"><strong id="edgeValue">+1.9%</strong><span>Live edge</span></div>
+                    <div class="analysis-chip"><strong id="trendValue2">3.2x</strong><span>Odds ripple</span></div>
+                </div>
+            </article>
+        </section>
+
+        <section class="panel saved-bets-panel">
+            <div class="section-header">
+                <div>
+                    <div class="eyebrow">Saved bets</div>
+                    <h3>Bet history</h3>
+                    <p>All placed wagers are stored locally for this sportsbook session.</p>
+                </div>
+                <button class="btn" id="clearSavedBetsBtn" type="button">Clear history</button>
+            </div>
+            <div class="saved-bets-list" id="savedBetsList"></div>
+        </section>
+    </div>
+
+    <script>
+        const gameData = [
+            {
+                league: 'IPL',
+                teamA: 'Delhi Capitals',
+                teamB: 'Mumbai',
+                teamAlogo: 'DC',
+                teamBlogo: 'MI',
+                teamA: 'Delhi Capitals',
+                teamB: 'Mumbai',
+                scoreA: '132',
+                scoreB: '139/4',
+                statusLine: '15.2 overs • 6 wickets • Powerplay active',
+                trendLabel: 'Momentum',
+                trendValue: '+3.8%',
+                probabilityA: 43,
+                probabilityB: 57,
+                controlValue: '67%',
+                shotValue: '21',
+                volatilityValue: 'High',
+                chartValues: [26, 32, 47, 39, 54, 62, 57, 68],
+                title: 'Delhi Capitals vs Mumbai',
+                subtext: 'Over/Under • Live momentum • 18 overs left',
+                state: 'Live Now',
+                tags: ['In-play', 'High volatility', 'Captain pick'],
+                stats: [
+                    { label: 'Momentum', value: '84%', sub: 'rising risk' },
+                    { label: 'Powerplay', value: '15/18', sub: 'active edges' },
+                    { label: 'Strike rate', value: '128', sub: 'team pace' },
+                    { label: 'Venue heat', value: '92°', sub: 'crowd energy' }
+                ],
+                summary: [
+                    { label: 'Venue', value: 'Wankhede Stadium' },
+                    { label: 'Match tempo', value: 'Fast / volatile' },
+                    { label: 'Key market', value: 'Over 2.5 runs' },
+                    { label: 'Round lock', value: 'New odds every 2s' }
+                ],
+                timeline: [
+                    { time: '01m', text: 'Powerplay overs are opening quick and turning price movement', flag: 'Live' },
+                    { time: '06m', text: 'Momentum shifted after a boundary-heavy over', flag: 'Hot' },
+                    { time: '11m', text: 'Fresh market refresh pushed the total higher', flag: 'Odds' },
+                    { time: '17m', text: 'High-velocity finish building for late over bets', flag: 'Pulse' }
+                ],
+                odds: [
+                    { name: 'Home', label: 'Delhi Capitals', price: '1.86', detail: 'Primary line' },
+                    { name: 'Away', label: 'Mumbai', price: '2.08', detail: 'Runner up' },
+                    { name: 'Total', label: 'Over 16.5', price: '1.95', detail: 'Match total' },
+                    { name: 'Boundary', label: '6+ in over', price: '2.12', detail: 'Spike market' }
+                ]
+            },
+            {
+                league: 'Premier League',
+                title: 'Bayern vs Chelsea',
+                subtext: 'FT score market • Quick corners • 67\' minute',
+                state: 'Live Now',
+                teamAlogo: 'BY',
+                teamBlogo: 'CH',
+                teamA: 'Bayern',
+                teamB: 'Chelsea',
+                scoreA: '1',
+                scoreB: '0',
+                statusLine: '67\' · 55% possession · 6 corners',
+                trendLabel: 'Pressure',
+                trendValue: '+2.4%',
+                probabilityA: 49,
+                probabilityB: 51,
+                controlValue: '55%',
+                shotValue: '14',
+                volatilityValue: 'Medium',
+                chartValues: [30, 29, 42, 55, 61, 49, 58, 64],
+                tags: ['Top market', 'Prop bets', 'High pulse'],
+                stats: [
+                    { label: 'Pressure', value: '78%', sub: 'home control' },
+                    { label: 'Corners', value: '9', sub: 'live trend' },
+                    { label: 'Shots', value: '14', sub: 'shot volume' },
+                    { label: 'Tempo', value: '91', sub: 'possession pace' }
+                ],
+                summary: [
+                    { label: 'Venue', value: 'Allianz Arena' },
+                    { label: 'Match tempo', value: 'High pressure' },
+                    { label: 'Key market', value: 'Win / Draw' },
+                    { label: 'Round lock', value: 'Market refresh volatile' }
+                ],
+                timeline: [
+                    { time: '02m', text: 'Chelsea pressed early and forced the first corner', flag: 'Live' },
+                    { time: '08m', text: 'Bayern regained midfield control and shifted prices', flag: 'Momentum' },
+                    { time: '14m', text: 'Quick corners trend remains active', flag: 'Odds' },
+                    { time: '21m', text: 'Late 67\' minute momentum metrics are climbing', flag: 'Pulse' }
+                ],
+                odds: [
+                    { name: 'Win', label: 'Bayern', price: '1.94', detail: 'Main win line' },
+                    { name: 'Draw', label: 'Draw', price: '3.25', detail: 'Score draw' },
+                    { name: 'Goal', label: 'Over 2.5', price: '1.78', detail: 'Total goals' },
+                    { name: 'Corners', label: '4+ corners', price: '1.87', detail: 'Corner market' }
+                ]
+            },
+            {
+                league: 'NBA',
+                title: 'Lakers vs Heat',
+                chartValues: [22, 36, 48, 50, 43, 59, 63, 71],
+                subtext: 'Spread • player points • endgame pressure',
+                state: 'Live Now',
+                teamAlogo: 'LA',
+                teamBlogo: 'HT',
+                teamA: 'Lakers',
+                teamB: 'Heat',
+                scoreA: '89',
+                scoreB: '92',
+                statusLine: '3rd Qtr • 6:12 left • pace high',
+                trendLabel: 'Clutch',
+                trendValue: '+1.2%',
+                probabilityA: 47,
+                probabilityB: 53,
+                controlValue: '61%',
+                shotValue: '18',
+                volatilityValue: 'High',
+                chartValues: [22, 36, 48, 50, 43, 59, 63, 71],
+                tags: ['Clutch', 'Velocity', 'Stretch pick'],
+                stats: [
+                    { label: 'Clutch', value: '73%', sub: 'late game edge' },
+                    { label: 'Scoring', value: '118', sub: 'team total' },
+                    { label: 'Rebounds', value: '38', sub: 'board work' },
+                    { label: 'Pace', value: '96', sub: 'game speed' }
+                ],
+                summary: [
+                    { label: 'Venue', value: 'Crypto.com Arena' },
+                    { label: 'Match tempo', value: 'Endgame swing' },
+                    { label: 'Key market', value: 'Spread / Total' },
+                    { label: 'Round lock', value: 'Instant line fluctuation' }
+                ],
+                timeline: [
+                    { time: '03m', text: 'Lakers opened hot and stretched the spread', flag: 'Live' },
+                    { time: '09m', text: 'Heat responded with fast transition scoring', flag: 'Momentum' },
+                    { time: '13m', text: 'Line movement peaked in the second quarter', flag: 'Odds' },
+                    { time: '19m', text: 'Late-game pressure is now the main driver', flag: 'Pulse' }
+                ],
+                odds: [
+                    { name: 'Spread', label: 'Lakers', price: '1.97', detail: 'Point spread' },
+                    { name: 'Total', label: 'Over 210', price: '2.10', detail: 'Total points' },
+                    { name: 'Player', label: 'Top scorer', price: '2.06', detail: 'Star prop' },
+                    { name: 'Fast break', label: '7+ runs', price: '1.89', detail: 'Play style prop' }
+                ]
+            },
+            {
+                league: 'Valorant',
+                title: 'Apex Wolves vs Glow',
+                chartValues: [18, 25, 40, 46, 54, 61, 66, 59],
+                subtext: 'Map winner • tournament odds • fast refresh',
+                state: 'Live Now',
+                teamAlogo: 'AW',
+                teamBlogo: 'GL',
+                teamA: 'Apex Wolves',
+                teamB: 'Glow',
+                scoreA: '11',
+                scoreB: '8',
+                statusLine: 'Map 2 • Round 13 • economy swing',
+                trendLabel: 'Map control',
+                trendValue: '+2.9%',
+                probabilityA: 52,
+                probabilityB: 48,
+                controlValue: '59%',
+                shotValue: '24',
+                volatilityValue: 'Dynamic',
+                chartValues: [18, 25, 40, 46, 54, 61, 66, 59],
+                tags: ['Esports', 'Tournament', 'Map control'],
+                stats: [
+                    { label: 'Map lead', value: '1-0', sub: 'first map' },
+                    { label: 'Win rate', value: '68%', sub: 'series edge' },
+                    { label: 'Rounds', value: '14', sub: 'map tempo' },
+                    { label: 'Latency', value: 'low', sub: 'fast update' }
+                ],
+                summary: [
+                    { label: 'Venue', value: 'Online venue' },
+                    { label: 'Match tempo', value: 'High refresh' },
+                    { label: 'Key market', value: 'Map winner' },
+                    { label: 'Round lock', value: 'Dynamic market updates' }
+                ],
+                timeline: [
+                    { time: '01m', text: 'Apex Wolves seized early control and moved odds', flag: 'Live' },
+                    { time: '05m', text: 'Glow converted a reset and equalized pace', flag: 'Momentum' },
+                    { time: '10m', text: 'Map odds refreshed with each round swing', flag: 'Odds' },
+                    { time: '15m', text: 'Tournament pressure now dominates the market', flag: 'Pulse' }
+                ],
+                odds: [
+                    { name: 'Map 1', label: 'Apex Wolves', price: '1.73', detail: 'Map winner' },
+                    { name: 'Series', label: 'Glow', price: '2.42', detail: 'Series line' },
+                    { name: 'Rounds', label: 'Over 24.5', price: '1.82', detail: 'Round total' },
+                    { name: 'Control', label: 'Apex Wolves', price: '1.90', detail: 'Control market' }
+                ]
+            }
+        ];
+
+        const params = new URLSearchParams(window.location.search);
+        const gameIndex = Number(params.get('game')) || 0;
+        const game = gameData[gameIndex] || gameData[0];
+
+        const matchTitle = document.getElementById('matchTitle');
+        const matchMeta = document.getElementById('matchMeta');
+        const matchStateBadge = document.getElementById('matchStateBadge');
+        const matchStatusLine = document.getElementById('matchStatusLine');
+        const teamALogo = document.getElementById('teamALogo');
+        const teamBLogo = document.getElementById('teamBLogo');
+        const teamAName = document.getElementById('teamAName');
+        const teamAScore = document.getElementById('teamAScore');
+        const teamBName = document.getElementById('teamBName');
+        const teamBScore = document.getElementById('teamBScore');
+        const trendLabel = document.getElementById('trendLabel');
+        const trendValue = document.getElementById('trendValue');
+        const probabilityLabel = document.getElementById('probabilityLabel');
+        const probabilityFill = document.getElementById('probabilityFill');
+        const controlValue = document.getElementById('controlValue');
+        const shotValue = document.getElementById('shotValue');
+        const volatilityValue = document.getElementById('volatilityValue');
+        const liveChart = document.getElementById('liveChart');
+        const sparkValue = document.getElementById('sparkValue');
+        const edgeValue = document.getElementById('edgeValue');
+        const trendValue2 = document.getElementById('trendValue2');
+        const matchTags = document.getElementById('matchTags');
+        const oddsList = document.getElementById('oddsList');
+        const statsPanel = document.getElementById('statsPanel');
+        const summaryList = document.getElementById('summaryList');
+        const timelineList = document.getElementById('timelineList');
+        const payoutValue = document.getElementById('payoutValue');
+        const selectedOddTag = document.getElementById('selectedOddTag');
+        const stakeRow = document.getElementById('stakeRow');
+        const placeBetPageBtn = document.getElementById('placeBetPageBtn');
+
+        matchTitle.textContent = game.title;
+        matchMeta.textContent = game.subtext;
+        matchStateBadge.textContent = game.state;
+        matchStatusLine.textContent = game.statusLine;
+        teamALogo.textContent = game.teamAlogo;
+        teamBLogo.textContent = game.teamBlogo;
+        teamAName.textContent = game.teamA;
+        teamAScore.textContent = game.scoreA;
+        teamBName.textContent = game.teamB;
+        teamBScore.textContent = game.scoreB;
+        trendLabel.textContent = game.trendLabel;
+        trendValue.textContent = game.trendValue;
+        probabilityLabel.textContent = `${game.teamA} ${game.probabilityA}% / ${game.teamB} ${game.probabilityB}%`;
+        probabilityFill.style.width = `${game.probabilityA}%`;
+        controlValue.textContent = game.controlValue;
+        shotValue.textContent = game.shotValue;
+        volatilityValue.textContent = game.volatilityValue;
+        sparkValue.textContent = game.sparkValue || '78%';
+        edgeValue.textContent = game.edgeValue || '+1.9%';
+        trendValue2.textContent = game.trendValue2 || '3.2x';
+        matchTags.innerHTML = game.tags.map(tag => `<span class="meta-chip">${tag}</span>`).join('');
+
+        statsPanel.innerHTML = game.stats.map((item) => `
+            <div class="stat-box">
+                <div class="stat-label">${item.label}</div>
+                <div class="stat-value">${item.value}</div>
+                <div class="stat-sub">${item.sub}</div>
+            </div>
+        `).join('');
+
+        oddsList.innerHTML = game.odds.map((odd, index) => `
+            <div class="odds-item ${index === 0 ? 'selected' : ''}" data-odd-index="${index}">
+                <div class="odds-name">
+                    <strong>${odd.name}</strong>
+                    <span>${odd.label} • ${odd.detail}</span>
+                </div>
+                <div class="odds-price">${odd.price}</div>
+            </div>
+        `).join('');
+
+        summaryList.innerHTML = game.summary.map((item) => `
+            <div class="summary-item">
+                <span>${item.label}</span>
+                <strong>${item.value}</strong>
+            </div>
+        `).join('');
+
+        timelineList.innerHTML = game.timeline.map((item) => `
+            <div class="timeline-row">
+                <div class="timeline-time">${item.time}</div>
+                <div class="timeline-text">${item.text}</div>
+                <div class="timeline-flag">${item.flag}</div>
+            </div>
+        `).join('');
+
+        const stakeOptions = [100, 200, 500, '1k'];
+        const savedBetsKey = 'lotus365SavedBets';
+        const lastSelectionKey = 'lotus365LastSelection';
+        const savedBetsList = document.getElementById('savedBetsList');
+        const clearSavedBetsBtn = document.getElementById('clearSavedBetsBtn');
+
+        stakeRow.innerHTML = stakeOptions.map((option) => `
+            <button class="stake-pill ${option === 100 ? 'active' : ''}" data-stake="${typeof option === 'number' ? option : 1000}">${option}</button>
+        `).join('');
+
+        let currentStake = 100;
+        let selectedOddIndex = 0;
+
+        function saveSelection() {
+            localStorage.setItem(lastSelectionKey, JSON.stringify({
+                gameIndex,
+                stake: currentStake,
+                selectedOddIndex,
+                timestamp: Date.now()
+            }));
+        }
+
+        function loadSelection() {
+            const savedSelection = localStorage.getItem(lastSelectionKey);
+            if (!savedSelection) return;
+
+            try {
+                const parsed = JSON.parse(savedSelection);
+                if (parsed.gameIndex === gameIndex) {
+                    currentStake = parsed.stake || 100;
+                    selectedOddIndex = parsed.selectedOddIndex || 0;
+                }
+            } catch (error) {
+                console.error('Failed to restore selection', error);
+            }
+        }
+
+        function updatePayout() {
+            const selectedOdd = game.odds[selectedOddIndex];
+            const payout = (Number(selectedOdd.price) * currentStake).toFixed(2);
+            payoutValue.textContent = `$${payout}`;
+            selectedOddTag.textContent = `${selectedOdd.name} • ${selectedOdd.price}`;
+
+            document.querySelectorAll('.stake-pill').forEach((pill) => {
+                pill.classList.toggle('active', Number(pill.dataset.stake) === currentStake);
+            });
+
+            document.querySelectorAll('.odds-item').forEach((item, index) => {
+                item.classList.toggle('selected', index === selectedOddIndex);
+            });
+        }
+
+        function renderLiveChart() {
+            if (!liveChart || !game.chartValues) return;
+            liveChart.innerHTML = game.chartValues.map((value) => `<div class="chart-bar" style="height: ${value}%"></div>`).join('');
+        }
+
+        function pulseLiveChart() {
+            if (!game.chartValues) return;
+            game.chartValues = game.chartValues.map((value) => {
+                const drift = Math.floor(Math.random() * 11) - 5;
+                return Math.min(90, Math.max(16, value + drift));
+            });
+            renderLiveChart();
+        }
+
+        function loadSavedBets() {
+            const bets = JSON.parse(localStorage.getItem(savedBetsKey) || '[]');
+            if (!bets.length) {
+                savedBetsList.innerHTML = '<div class="saved-bet-empty">No saved bets yet. Place a bet to build your history.</div>';
+                return;
+            }
+
+            savedBetsList.innerHTML = bets.slice(0, 6).map((bet) => `
+                <div class="saved-bet-entry">
+                    <div>
+                        <strong>${bet.matchTitle}</strong>
+                        <span>${bet.market} • ${bet.oddName} @ ${bet.oddPrice}</span>
+                    </div>
+                    <div>
+                        <span>${bet.stake} stake</span>
+                        <span>${bet.timestamp}</span>
+                    </div>
+                    <div class="saved-bet-meta">
+                        <div class="pill">${bet.return}</div>
+                        <span>${bet.savedAt}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function saveBet() {
+            const selectedOdd = game.odds[selectedOddIndex];
+            const returnAmount = Number((Number(selectedOdd.price) * currentStake).toFixed(2));
+            const savedBets = JSON.parse(localStorage.getItem(savedBetsKey) || '[]');
+            const newBet = {
+                matchTitle: game.title,
+                market: game.league,
+                oddName: selectedOdd.name,
+                oddPrice: selectedOdd.price,
+                stake: `$${currentStake}`,
+                return: `$${returnAmount.toFixed(2)}`,
+                timestamp: new Date().toLocaleString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+                savedAt: new Date().toLocaleDateString()
+            };
+
+            savedBets.unshift(newBet);
+            localStorage.setItem(savedBetsKey, JSON.stringify(savedBets.slice(0, 10)));
+            loadSavedBets();
+        }
+
+        document.querySelectorAll('.odds-item').forEach((item) => {
+            item.addEventListener('click', () => {
+                selectedOddIndex = Number(item.dataset.oddIndex);
+                document.querySelectorAll('.odds-item').forEach((entry) => entry.classList.remove('selected'));
+                item.classList.add('selected');
+                saveSelection();
+                updatePayout();
+            });
+        });
+
+        document.querySelectorAll('.stake-pill').forEach((pill) => {
+            pill.addEventListener('click', () => {
+                document.querySelectorAll('.stake-pill').forEach((entry) => entry.classList.remove('active'));
+                pill.classList.add('active');
+                currentStake = Number(pill.dataset.stake);
+                saveSelection();
+                updatePayout();
+            });
+        });
+
+        placeBetPageBtn.addEventListener('click', () => {
+            saveBet();
+            placeBetPageBtn.textContent = 'Bet Saved';
+            placeBetPageBtn.disabled = true;
+            setTimeout(() => {
+                placeBetPageBtn.textContent = 'Place bet';
+                placeBetPageBtn.disabled = false;
+            }, 2200);
+        });
+
+        clearSavedBetsBtn.addEventListener('click', () => {
+            localStorage.removeItem(savedBetsKey);
+            loadSavedBets();
+        });
+
+        loadSelection();
+        loadSavedBets();
+        updatePayout();
+        renderLiveChart();
+        setInterval(pulseLiveChart, 2800);
+    </script>
+</body>
+
+</html>
